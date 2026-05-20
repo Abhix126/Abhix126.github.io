@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhijit Saha | Engineering Workspace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        if (localStorage.getItem('theme') === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme:light)').matches)) {
+            document.documentElement.classList.add('light-mode');
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.5s ease, color 0.3s ease; }
+        
+        /* Premium Glassmorphism Overlays - Dark Mode Default */
+        .glass-panel {
+            background: rgba(15, 12, 28, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-panel:hover {
+            border-color: rgba(139, 92, 246, 0.35);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.08);
+            transform: translateY(-4px);
+        }
+
+        /* Glassmorphic Adjustments for Light Mode */
+        .light-mode .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        }
+        .light-mode .glass-panel:hover {
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.06);
+        }
+
+        /* Smooth scroll behavior */
+        section { scroll-margin-top: 5rem; }
+    </style>
+</head>
+<body class="bg-[#05040a] text-slate-300 antialiased relative min-h-screen selection:bg-violet-600 selection:text-white [.light-mode_&]:bg-[#f8fafc] [.light-mode_&]:text-slate-700">
+
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-1/4 left-1/3 w-96 h-96 bg-violet-600/10 [.light-mode_&]:bg-violet-600/5 rounded-full blur-[120px] transition-all duration-500"></div>
+        <div class="absolute bottom-1/3 right-1/4 w-[450px] h-[450px] bg-indigo-600/5 [.light-mode_&]:bg-indigo-600/2 rounded-full blur-[150px] transition-all duration-500"></div>
+    </div>
+
+    <nav class="fixed top-0 left-0 w-full bg-[#05040a]/70 [.light-mode_&]:bg-white/80 backdrop-blur-md border-b border-white/5 [.light-mode_&]:border-slate-200/60 z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="#home" class="text-sm font-bold tracking-[0.2em] text-white [.light-mode_&]:text-slate-900 uppercase transition-colors">
+                ABHIJIT SAHA // <span class="text-violet-500">WORKSPACE</span>
+            </a>
+            
+            <div class="hidden md:flex space-x-8 text-xs font-semibold uppercase tracking-wider text-slate-400 [.light-mode_&]:text-slate-600">
+                <a href="#home" class="hover:text-violet-400 transition-colors">Home</a>
+                <a href="#about" class="hover:text-violet-400 transition-colors">About</a>
+                <a href="#services" class="hover:text-violet-400 transition-colors">Services</a>
+                <a href="#portfolio" class="hover:text-violet-400 transition-colors">Portfolio</a>
+                <a href="#contact" class="hover:text-violet-400 transition-colors">Connect</a>
+            </div>
+
+            <div class="hidden md:flex items-center gap-4">
+                <button id="theme-toggle" class="text-slate-400 hover:text-white [.light-mode_&]:text-slate-600 [.light-mode_&]:hover:text-black p-2 text-sm transition-colors" aria-label="Toggle Theme">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                </button>
+                <a href="https://www.linkedin.com/in/abhijit-saha-1531562b1/" target="_blank" class="inline-flex items-center gap-1.5 bg-white/5 border border-white/10 [.light-mode_&]:bg-slate-900 [.light-mode_&]:text-white [.light-mode_&]:border-transparent hover:border-violet-500 text-white px-4 py-2 text-xs font-semibold tracking-wider uppercase transition-all duration-300">
+                    <i class="fab fa-linkedin-in text-violet-400 [.light-mode_&]:text-violet-300"></i> Connect Secure
+                </a>
+            </div>
+
+            <div class="flex items-center gap-2 md:hidden">
+                <button id="theme-toggle-mobile" class="text-slate-400 [.light-mode_&]:text-slate-600 p-2 text-sm transition-colors" aria-label="Toggle Theme">
+                    <i id="theme-icon-mobile" class="fas fa-moon"></i>
+                </button>
+                <button id="menu-toggle" class="text-white [.light-mode_&]:text-slate-900 text-lg p-2 focus:outline-none" aria-label="Toggle Navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0a0813] [.light-mode_&]:bg-white border-b border-white/5 [.light-mode_&]:border-slate-200 px-6 py-6 space-y-4 text-xs font-semibold uppercase tracking-wider shadow-xl">
+            <a href="#home" class="block text-slate-400 [.light-mode_&]:text-slate-600 hover:text-white [.light-mode_&]:hover:text-black">Workspace</a>
+            <a href="#about" class="block text-slate-400 [.light-mode_&]:text-slate-600 hover:text-white [.light-mode_&]:hover:text-black">Core</a>
+            <a href="#services" class="block text-slate-400 [.light-mode_&]:text-slate-600 hover:text-white [.light-mode_&]:hover:text-black">Matrix</a>
+            <a href="#portfolio" class="block text-slate-400 [.light-mode_&]:text-slate-600 hover:text-white [.light-mode_&]:hover:text-black">Registry</a>
+            <a href="#contact" class="block text-slate-400 [.light-mode_&]:text-slate-600 hover:text-white [.light-mode_&]:hover:text-black">Connect</a>
+            <a href="https://www.linkedin.com/in/abhijit-saha-1531562b1/" target="_blank" class="flex w-full items-center justify-center gap-2 bg-violet-600 text-white px-4 py-3 rounded-none hover:bg-violet-700 transition-colors">
+                <i class="fab fa-linkedin-in"></i> LinkedIn Secure
+            </a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+
+        <section id="home" class="min-h-screen flex flex-col md:flex-row items-center justify-center gap-12 pt-20">
+            <div class="space-y-6 max-w-2xl text-center md:text-left">
+                <span class="text-xs font-mono font-bold text-violet-400 tracking-[0.2em] uppercase bg-violet-500/10 border border-violet-500/20 px-3 py-1 inline-block rounded-md animate-pulse">
+                    Execution Node // Online
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white [.light-mode_&]:text-slate-900 tracking-tight leading-none uppercase">
+                    Engineering <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-indigo-500 [.light-mode_&]:from-violet-600 [.light-mode_&]:to-indigo-600">Autonomous</span> Computations.
+                </h1>
+                <p class="text-slate-400 [.light-mode_&]:text-slate-600 text-base sm:text-lg max-w-lg leading-relaxed font-light">
+                    Computer Science student and automation developer linking custom local architectures, cloud storage routines, and high-fidelity embedded telemetry tracking algorithms.
+                </p>
+                <div class="pt-4 flex flex-wrap justify-center md:justify-start gap-4 text-xs font-semibold tracking-wider uppercase">
+                    <a href="#portfolio" class="bg-violet-600 text-white px-6 py-4 rounded-lg hover:bg-violet-700 hover:shadow-xl hover:shadow-violet-600/20 active:scale-95 transition-all duration-300 shadow-lg shadow-violet-600/10">Launch Registry</a>
+                    <a href="#contact" class="border border-white/10 [.light-mode_&]:border-slate-300 text-slate-300 [.light-mode_&]:text-slate-700 bg-white/5 [.light-mode_&]:bg-white px-6 py-4 rounded-lg hover:bg-white/10 [.light-mode_&]:hover:bg-slate-50 shadow-sm transition-all">Secure Communications</a>
+                </div>
+            </div>
+
+            <div class="w-60 h-60 sm:w-64 sm:h-64 lg:w-72 lg:h-72 bg-gradient-to-br from-violet-600/20 to-transparent border border-white/5 rounded-full p-2.5 shrink-0 group relative">
+                <div class="absolute inset-0 border border-dashed border-violet-500/30 rounded-full animate-[spin_60s_linear_infinite] pointer-events-none"></div>
+                <img src="profile.jpeg" alt="Abhijit Saha" class="w-full h-full object-cover object-center rounded-full filter brightness-95 contrast-105 group-hover:scale-[1.02] transition-all duration-500 shadow-2xl">
+            </div>
+        </section>
+
+        <section id="about" class="min-h-screen flex flex-col justify-center py-20 space-y-12">
+            <div class="glass-panel p-8 sm:p-12 rounded-2xl w-full">
+                <div class="grid md:grid-cols-12 gap-8 items-start">
+                    <div class="md:col-span-4">
+                        <span class="text-xs font-mono text-violet-400 tracking-widest uppercase block mb-1">// CORE DATA</span>
+                        <h2 class="text-2xl font-bold text-white [.light-mode_&]:text-slate-900 uppercase tracking-wider transition-colors">Interests & Focus</h2>
+                    </div>
+                    <div class="md:col-span-8 space-y-6 text-slate-400 [.light-mode_&]:text-slate-600 text-sm sm:text-base font-light leading-relaxed transition-colors">
+                        <p>
+                            I am deeply interested in working at the absolute conjuncture of hardware and software ecosystems. My passion lies in engineering seamless coordination links where smart backend automation scripts speak directly to physical micro-architectures, data nodes, and visual telemetry circuits.
+                        </p>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="glass-panel p-4 rounded-xl">
+                    <div class="text-xs font-mono text-violet-400 mb-1">LANGUAGES</div>
+                    <div class="text-sm font-bold text-white [.light-mode_&]:text-slate-900 transition-colors">Python, C, Java</div>
+                </div>
+                <div class="glass-panel p-4 rounded-xl">
+                    <div class="text-xs font-mono text-violet-400 mb-1">HARDWARE UTILS</div>
+                    <div class="text-sm font-bold text-white [.light-mode_&]:text-slate-900 transition-colors">ESP32, Arduino, LoRa</div>
+                </div>
+                <div class="glass-panel p-4 rounded-xl">
+                    <div class="text-xs font-mono text-violet-400 mb-1">SOFTWARE / AI</div>
+                    <div class="text-sm font-bold text-white [.light-mode_&]:text-slate-900 transition-colors">FastAPI, Ollama, OpenCV</div>
+                </div>
+                <div class="glass-panel p-4 rounded-xl">
+                    <div class="text-xs font-mono text-violet-400 mb-1">INFRASTRUCTURE</div>
+                    <div class="text-sm font-bold text-white [.light-mode_&]:text-slate-900 transition-colors">AWS S3, Git, LaTeX</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="min-h-screen flex flex-col justify-center py-20 space-y-12">
+            <div class="text-center">
+                <span class="text-xs font-mono text-violet-400 tracking-widest uppercase">// CAPABILITIES</span>
+                <h2 class="text-3xl font-bold text-white [.light-mode_&]:text-slate-900 uppercase tracking-wider mt-1 transition-colors">Operational Matrix</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-panel p-6 rounded-xl">
+                    <div class="w-10 h-10 bg-violet-500/10 text-violet-400 rounded-lg flex items-center justify-center mb-6 text-base border border-violet-500/20"><i class="fas fa-server"></i></div>
+                    <h3 class="text-white [.light-mode_&]:text-slate-900 font-bold text-base mb-2 uppercase tracking-wide transition-colors">Cloud & Automation Layers</h3>
+                    <p class="text-slate-400 [.light-mode_&]:text-slate-600 text-xs leading-relaxed font-light transition-colors">Configuring multi-layer storage integrations via Boto3, tracking asynchronous cloud stream pipelines, and managing optical screenshot pipelines.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-xl">
+                    <div class="w-10 h-10 bg-violet-500/10 text-violet-400 rounded-lg flex items-center justify-center mb-6 text-base border border-violet-500/20"><i class="fas fa-brain"></i></div>
+                    <h3 class="text-white [.light-mode_&]:text-slate-900 font-bold text-base mb-2 uppercase tracking-wide transition-colors">Semantic Intelligence</h3>
+                    <p class="text-slate-400 [.light-mode_&]:text-slate-600 text-xs leading-relaxed font-light transition-colors">Interfacing offline inference containers locally using Ollama wrappers linked to asynchronous background subprocess parameters.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-xl">
+                    <div class="w-10 h-10 bg-violet-500/10 text-violet-400 rounded-lg flex items-center justify-center mb-6 text-base border border-violet-500/20"><i class="fas fa-crosshairs"></i></div>
+                    <h3 class="text-white [.light-mode_&]:text-slate-900 font-bold text-base mb-2 uppercase tracking-wide transition-colors">Target Vision Tracking</h3>
+                    <p class="text-slate-400 [.light-mode_&]:text-slate-600 text-xs leading-relaxed font-light transition-colors">Deploying high-accuracy real-time humanoid auto-tracking layouts with OpenCV paired to multi-axis coordinate telemetry scripts.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="min-h-screen flex flex-col justify-center py-20 space-y-12">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 border-b border-white/5 [.light-mode_&]:border-slate-200 pb-6 transition-colors">
+                <div>
+                    <span class="text-xs font-mono text-violet-400 tracking-widest uppercase">// SOURCE REGISTRY</span>
+                    <h2 class="text-3xl font-bold text-white [.light-mode_&]:text-slate-900 uppercase tracking-wider mt-1 transition-colors">My Projects</h2>
+                </div>
+                <span class="text-xs font-mono text-slate-500 font-semibold">TOTAL_REPOS // 06</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <div class="glass-panel p-6 rounded-xl flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-[10px] font-mono tracking-wider text-slate-500">
+                            <span>CLOUD INFRASTRUCTURE</span>
+                            <span class="text-emerald-500 font-semibold">LIVE</span>
+                        </div>
+                        <h3 class="text-white [.light-mode_&]:text-slate-900 font-bold text-lg group-hover:text-violet-400 transition-colors">Local to S3 Storage Manager</h3>
+                        <p class="text-slate-400 [.light-mode_&]:text-slate-600 text-xs font-light leading-relaxed transition-colors">
+                            A secure deployment script structure mapping asynchronous background binary data uploads straight from local folders into AWS S3 buckets via Boto3 dependencies.
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-6 border-t border-white/5 [.light-mode_&]:border-slate-200/60 flex justify-between items-center">
+                        <a href="https://github.com/Abhix126/Cloud_File_Manager" target="_blank" class="text-[11px] font-bold uppercase tracking-wider text-white [.light-mode_&]:text-slate-800 hover:text-violet-400 [.light-mode_&]:hover:text-violet-600 transition-colors">Source Git →</a>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-xl flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-[10px] font-mono tracking-wider text-slate-500">
+                            <span>LOCAL AI APPS // GENBOT</span>
+                            <span class="text-emerald-500 font-semibold">STABLE</span>
+                        </div>
+                        <h3 class="text-white [.light-mode_&]:text-slate-900 font-bold text-lg group-hover:text-violet-400 transition-colors">Genbot: Local AI Document Builder</h3>
+                        <p class="text-slate-400 [.light-mode_&]:text-slate-600 text-xs font-light leading-relaxed transition-colors">
+                            A full-stack architecture running Llama 3 models locally inside an Ollama wrapper, processing queries into structured LaTeX code compiled to PDFs asynchronously.
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-6 border-t border-white/5 [.light-mode_&]:border-slate-200/60 flex justify-between items-center">
+                        <a href="https://github.com/Abhix126/GenBot" target="_blank" class="text-[11px] font-bold uppercase tracking-wider text-white [.light-mode_&]:text-slate-800 hover:text-violet-400 [.light-mode_&]:hover:text-violet-600 transition-colors">Source Git →</a>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-xl flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-[10px] font-mono tracking-wider text-slate-500">
+                            <span>TELEMETRY SIMULATION</span>
+                            <span class="text-blue-400 font-semibold">ACTIVE</span>
+                        </div>
+                        <h3 class="text-white [.light-mode_&]:text-slate-900 font-bold text-lg group-hover:text-violet-400 transition-colors">3D Attitude Visualization Tool</h3>
+                        <p class="text-slate-400 [.light-mode_&]:text-slate-600 text-xs font-light leading-relaxed transition-colors">
+                            Processes raw MPU6050 accelerometer tracking sensor signals via an ESP32 interface to calculate and dynamically visualize real-time Roll, Pitch, and Yaw matrices on a 3D GLTF asset.
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-6 border-t border-white/5 [.light-mode_&]:border-slate-200/60 flex justify-between items-center">
+                        <a href="https://github.com/Abhix126/3D_Attitude_Visualisation_Tool" target="_blank" class="text-[11px] font-bold uppercase tracking-wider text-white [.light-mode_&]:text-slate-800 hover:text-violet-400 [.light-mode_&]:hover:text-violet-600 transition-colors">Source Git →</a>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-xl flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-[10px] font-mono tracking-wider text-slate-500">
+                            <span>COMPUTER VISION // OTS</span>
+                            <span class="text-purple-400 font-semibold">TESTING</span>
+                        </div>
+                        <h3 class="text-white [.light-mode_&]:text-slate-900 font-bold text-lg group-hover:text-violet-400 transition-colors">Webcam-Based Optical Tracker</h3>
+                        <p class="text-slate-400 [.light-mode_&]:text-slate-600 text-xs font-light leading-relaxed transition-colors">
+                            An object detection pan-tilt tracking platform mapping visual feeds with the OpenCV CSRT algorithm, signaling high-torque servo motors for hardware camera positioning responses.
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-6 border-t border-white/5 [.light-mode_&]:border-slate-200/60 flex justify-between items-center">
+                        <a href="https://github.com/Abhix126/OpticalTrackingSystem-Camera-based-" target="_blank" class="text-[11px] font-bold uppercase tracking-wider text-white [.light-mode_&]:text-slate-800 hover:text-violet-400 [.light-mode_&]:hover:text-violet-600 transition-colors">Source Git →</a>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-xl flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-[10px] font-mono tracking-wider text-slate-500">
+                            <span>HARDWARE SYSTEM DOCK</span>
+                            <span class="text-emerald-500 font-semibold">STABLE</span>
+                        </div>
+                        <h3 class="text-white [.light-mode_&]:text-slate-900 font-bold text-lg group-hover:text-violet-400 transition-colors">MacroNode 16 Automation Pad</h3>
+                        <p class="text-slate-400 [.light-mode_&]:text-slate-600 text-xs font-light leading-relaxed transition-colors">
+                            A desktop workflow custom macro peripheral mapping manual button triggers via an ESP32 keypad matrix into dedicated Python GUI shell log handlers.
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-6 border-t border-white/5 [.light-mode_&]:border-slate-200/60 flex justify-between items-center">
+                        <a href="https://github.com/Abhix126/MacroNode16" target="_blank" class="text-[11px] font-bold uppercase tracking-wider text-white [.light-mode_&]:text-slate-800 hover:text-violet-400 [.light-mode_&]:hover:text-violet-600 transition-colors">Source Git →</a>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-xl flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-[10px] font-mono tracking-wider text-slate-500">
+                            <span>AUTOMATION ENGINE // OCR</span>
+                            <span class="text-blue-500 font-semibold">ACTIVE</span>
+                        </div>
+                        <h3 class="text-white [.light-mode_&]:text-slate-900 font-bold text-lg group-hover:text-violet-400 transition-colors">OCR Clipboard Utility App</h3>
+                        <p class="text-slate-400 [.light-mode_&]:text-slate-600 text-xs font-light leading-relaxed transition-colors">
+                            An automated optical text extraction program configured to capture, map, and process string data layers seamlessly into execution system clipboards.
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-6 border-t border-white/5 [.light-mode_&]:border-slate-200/60 flex justify-between items-center">
+                        <a href="https://github.com/Abhix126/OCR_Clipboard_Utility" target="_blank" class="text-[11px] font-bold uppercase tracking-wider text-white [.light-mode_&]:text-slate-800 hover:text-violet-400 [.light-mode_&]:hover:text-violet-600 transition-colors">Source Git →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="min-h-screen flex items-center justify-center py-20">
+            <div class="glass-panel p-8 sm:p-12 rounded-2xl text-center space-y-6 relative overflow-hidden w-full max-w-4xl">
+                <span class="text-xs font-mono text-violet-400 tracking-widest uppercase block">// COLLABORATION GATEWAY</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-wider [.light-mode_&]:text-slate-900 transition-colors">Open System Pipeline</h2>
+                <p class="text-slate-400 [.light-mode_&]:text-slate-600 text-sm sm:text-base max-w-md mx-auto font-light leading-relaxed transition-colors">
+                    If you want to know more about similar projects, analyze systemic architectures, or collaborate on building complex software-hardware pipelines together, let's open a channel.
+                </p>
+                
+                <div class="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4 text-xs font-bold tracking-wider uppercase max-w-md mx-auto">
+                    <a href="mailto:sahaabhijit126@gmail.com" class="w-full sm:w-auto bg-violet-600 text-white px-5 py-3.5 rounded-lg hover:bg-violet-700 hover:shadow-xl hover:shadow-violet-600/30 transition-all">
+                        <i class="fas fa-envelope mr-1.5"></i> sahaabhijit126@gmail.com
+                    </a>
+                    <a href="https://www.linkedin.com/in/abhijit-saha-1531562b1/" target="_blank" class="w-full sm:w-auto border border-white/10 [.light-mode_&]:border-slate-300 text-slate-300 [.light-mode_&]:text-slate-700 bg-white/5 [.light-mode_&]:bg-white px-5 py-3.5 rounded-lg hover:bg-white/10 [.light-mode_&]:hover:bg-slate-50 shadow-sm transition-all">
+                        <i class="fab fa-linkedin-in text-violet-500 mr-1.5"></i> Connect on LinkedIn
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#030207] [.light-mode_&]:bg-slate-100 py-12 border-t border-white/5 [.light-mode_&]:border-slate-200/60 text-center text-[10px] tracking-widest uppercase text-slate-500 transition-colors relative z-10">
+        &copy; 2026 ABHIJIT SAHA // BALASORE, ODISHA // IOT SYSTEMS DESIGN & AUTOMATION DEVELOPMENT.
+    </footer>
+
+    <script>
+        // 1. MOBILE RESPONSIVE NAV MENU INTERACTION
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = menuToggle.querySelector('i');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.className = mobileMenu.classList.contains('hidden') ? 'fas fa-bars' : 'fas fa-times text-violet-400';
+        });
+
+        const subLinks = mobileMenu.querySelectorAll('a');
+        subLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fas fa-bars';
+            });
+        });
+
+        // 2. THEME CONTROLLER PIPELINES
+        const html = document.documentElement;
+        const themeBtn = document.getElementById('theme-toggle');
+        const themeBtnMobile = document.getElementById('theme-toggle-mobile');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeIconMobile = document.getElementById('theme-icon-mobile');
+
+        function updateIcons(isLight) {
+            const iconClass = isLight ? 'fas fa-sun text-amber-500' : 'fas fa-moon';
+            themeIcon.className = iconClass;
+            themeIconMobile.className = iconClass;
+        }
+
+        function toggleTheme() {
+            const isLight = html.classList.toggle('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            updateIcons(isLight);
+        }
+
+        updateIcons(html.classList.contains('light-mode'));
+        themeBtn.addEventListener('click', toggleTheme);
+        themeBtnMobile.addEventListener('click', toggleTheme);
+    </script>
+
+</body>
+</html>
